@@ -1,5 +1,15 @@
 window.newsItems.unshift(
   {
+    date: '11/2026',
+    category: 'award',
+    html: 'Congratulations to my Ph.D. student Rishav Gupta for winning <a href="https://www.sigmobile.org/mobicom/2026/awards.html"><span class="news-award">First Place at the ACM MobiCom 2026 Student Research Competition</span></a>!'
+  },
+  {
+    date: '11/2026',
+    category: 'award',
+    html: 'Congratulations to Sanskriti Aripineni (UT Dallas) for earning <a href="https://www.sigmobile.org/mobicom/2026/awards.html"><span class="news-award">Third Place in the ACM MobiCom 2026 Demo Competition</span></a> for our work <a href="https://horae-story-demo.vercel.app/"><em class="news-title">Horae</em></a>, a behavior-aware scheduler grounded in mobile sensing!'
+  },
+  {
     date: '10/2026',
     category: 'award',
     html: 'Exciting news! Our paper <em class="news-title">Acoustoscillogram: Unlocking Arterial Health Insights via Acoustic Sensing with Low-cost Wired Earphones</em> received the <span class="news-award">ACM IMWUT Distinguished Paper Award</span>! Congratulations to all team members. Stay tuned for more exciting affordable and accessible hemodynamic health monitoring!'
