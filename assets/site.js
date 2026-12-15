@@ -319,7 +319,7 @@ window.formatPublicationLinks = (scope = document) => {
   scope.querySelectorAll('.publication-links a:not(.publication-icon-link)').forEach(link => {
     const label = link.textContent.trim();
     const href = link.getAttribute('href') || '';
-    const type = /paper|\.pdf/i.test(label + href) ? 'paper' : /video|demo|youtube|#highlights/i.test(label + href) ? 'demo' : /code|github\.com/i.test(label + href) ? 'code' : 'project';
+    const type = /^project$/i.test(label) ? 'project' : /paper|\.pdf/i.test(label + href) ? 'paper' : /video|demo|youtube|#highlights/i.test(label + href) ? 'demo' : /code|github\.com/i.test(label + href) ? 'code' : 'project';
     const accessibleLabel = {
       paper: 'Read paper',
       project: 'Visit project website',
@@ -340,19 +340,51 @@ const highlightsHeading = document.querySelector('#highlights .highlights-headin
 const highlightsContent = document.querySelector('#highlights .highlights-carousel');
 if (highlightsHeading && highlightsContent) {
   highlightsHeading.innerHTML = '<div><h2>Research Highlights</h2></div>';
-  highlightsContent.innerHTML = '<article class="highlight-slide active single-highlight"><video id="phonotonos-video" autoplay muted loop playsinline controls preload="metadata"><source src="assets/videos/phonotonos-demo.mp4" type="video/mp4">Your browser does not support embedded video.</video><div class="highlight-copy"><p class="venue">MobiSys 2026 <span class="featured-badge">Featured Paper</span> · MobiCom 2026 Demo</p><h3>Phonotonos</h3><p>Through-skin ultrasonic blood-flow sensing using smartphones</p><p class="highlight-authors">Shirui Cao, Jie Xiong, Rishav Gupta, Sunghoon Ivan Lee, Jeremy Gummeson, and Dong Li</p></div></article>';
+  highlightsContent.innerHTML = '<article class="highlight-slide active single-highlight"><video id="phonotonos-video" autoplay muted playsinline controls preload="metadata"><source src="assets/videos/dong-research-compressed.mp4" type="video/mp4">Your browser does not support embedded video.</video><div class="highlight-copy"><p class="venue">Bringing Research to Life · MyRCA</p><h3>Making Everyday Devices Smarter for Better Health</h3><p>Created through UMBC’s <a href="https://research.umbc.edu/myrca/">Make Your Research Come Alive (MyRCA)</a> program, which helps faculty share the impact of their research through compelling stories.</p></div></article>';
   const phonotonosVideo = document.querySelector('#phonotonos-video');
+  const highlightCopy = highlightsContent.querySelector('.highlight-copy');
+  highlightsContent.insertAdjacentHTML('beforeend', '<button class="highlight-video-arrow highlight-video-previous" type="button" aria-label="Previous research video">‹</button><button class="highlight-video-arrow highlight-video-next" type="button" aria-label="Next research video">›</button>');
+  const videoOrder = ['myrca', 'phonotonos', 'acoustoscillogram'];
+  let selectedVideo = 'myrca';
+  let videoSwitchTimer;
+  function scheduleVideoSwitch() {
+    window.clearTimeout(videoSwitchTimer);
+    videoSwitchTimer = window.setTimeout(switchVideo, 30000);
+  }
+  function switchVideo(direction = 1) {
+    selectedVideo = videoOrder[(videoOrder.indexOf(selectedVideo) + direction + videoOrder.length) % videoOrder.length];
+    phonotonosVideo.pause();
+    const isPhonotonos = selectedVideo === 'phonotonos';
+    const isAcoustoscillogram = selectedVideo === 'acoustoscillogram';
+    phonotonosVideo.querySelector('source').src = isAcoustoscillogram
+      ? 'assets/videos/Acoustoscillogram-demo.mp4'
+      : isPhonotonos ? 'assets/videos/phonotonos-demo.mp4' : 'assets/videos/dong-research-compressed.mp4';
+    phonotonosVideo.load();
+    phonotonosVideo.muted = true;
+    phonotonosVideo.loop = isPhonotonos;
+    highlightCopy.innerHTML = isAcoustoscillogram
+      ? '<p class="venue">IMWUT / UbiComp 2026 <span class="featured-badge">Distinguished Paper Award</span></p><h3>Acoustoscillogram</h3><p>Arterial health sensing with low-cost wired earphones.</p><p class="highlight-authors">Xiaoxuan Liang, Zhaolong Wei, Shirui Cao, Quan Zhang, Longfei Shangguan, Dong Li, and Jeremy Gummeson</p>'
+      : isPhonotonos
+      ? '<p class="venue">MobiSys 2026 <span class="featured-badge">Featured Paper</span> · MobiCom 2026 Demo</p><h3>Phonotonos</h3><p>Through-skin ultrasonic blood-flow sensing using smartphones</p><p class="highlight-authors">Shirui Cao, Jie Xiong, Rishav Gupta, Sunghoon Ivan Lee, Jeremy Gummeson, and Dong Li</p>'
+      : '<p class="venue">Bringing Research to Life · MyRCA</p><h3>Making Everyday Devices Smarter for Better Health</h3><p>Created through UMBC’s <a href="https://research.umbc.edu/myrca/">Make Your Research Come Alive (MyRCA)</a> program, which helps faculty share the impact of their research through compelling stories.</p>';
+    scheduleVideoSwitch();
+  }
+  highlightsContent.querySelector('.highlight-video-previous').addEventListener('click', () => switchVideo(-1));
+  highlightsContent.querySelector('.highlight-video-next').addEventListener('click', () => switchVideo(1));
+  scheduleVideoSwitch();
   const clipStart = 28;
   const clipEnd = 38;
   phonotonosVideo?.addEventListener('loadedmetadata', () => {
-    phonotonosVideo.currentTime = clipStart;
+    if (selectedVideo === 'phonotonos') {
+      phonotonosVideo.currentTime = clipStart;
+    }
     phonotonosVideo.play().catch(() => {});
   });
   phonotonosVideo?.addEventListener('timeupdate', () => {
-    if (phonotonosVideo.currentTime >= clipEnd) phonotonosVideo.currentTime = clipStart;
+    if (selectedVideo === 'phonotonos' && phonotonosVideo.currentTime >= clipEnd) phonotonosVideo.currentTime = clipStart;
   });
   phonotonosVideo?.addEventListener('seeking', () => {
-    if (phonotonosVideo.currentTime < clipStart || phonotonosVideo.currentTime > clipEnd) phonotonosVideo.currentTime = clipStart;
+    if (selectedVideo === 'phonotonos' && (phonotonosVideo.currentTime < clipStart || phonotonosVideo.currentTime > clipEnd)) phonotonosVideo.currentTime = clipStart;
   });
 }
 

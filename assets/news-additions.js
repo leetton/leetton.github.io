@@ -1,5 +1,50 @@
 window.newsItems.unshift(
   {
+    date: '12/2026',
+    category: 'service',
+    html: 'Invited to serve as an Associate Editor for ACM IMWUT/UbiComp. We welcome your submissions!'
+  },
+  {
+    date: '12/2026',
+    category: 'service',
+    html: 'Invited to serve as a reviewer for ACM Transactions on Internet of Things (TIOT).'
+  },
+  {
+    date: '11/2026',
+    category: 'award',
+    html: 'Congratulations to Christian Wilkins, Rishav Gupta, and Likairui Zhang! Their SafeZone project won First Place and Best Presentation at the <a href="https://entrepreneurship.umbc.edu/3961-2/">Idea and Innovation Challenge</a>.'
+  },
+  {
+    date: '11/2026',
+    category: 'lab',
+    html: 'Kodi Mkpasi presented our research at the Technical Research Exhibition during the <a href="https://nsbe.org/region-event/2026-region-ii-fall-regional-conference/">NSBE Region II Fall Regional Conference</a> in Pittsburgh.'
+  },
+  {
+    date: '12/2026',
+    category: 'lab',
+    html: 'Congratulations to our undergraduate student Kodi Mkpasi on being selected for the <a href="https://biology.mit.edu/outreach/quantitative-methods-workshop/">Quantitative Methods Workshop at MIT</a>!'
+  },
+  {
+    date: '12/2026',
+    category: 'funding',
+    html: 'Awarded <a href="https://research.umbc.edu/catalyst-fund/">UMBC Technology Catalyst Fund (TCF)</a> funding to advance PocketCardio toward real-world cardiovascular monitoring. Thanks to UMBC for its support!'
+  },
+  {
+    date: '11/2026',
+    category: 'talk',
+    html: 'Presented <em class="news-title">Beyond Digital Footprints: Physical-World Sensing for AI-Driven Threat Detection</em> at the UMBC Cyber Defense Lab. Thanks to Dr. Alan Sherman for the invitation!'
+  },
+  {
+    date: '11/2026',
+    category: 'service',
+    html: 'Helped organize the 6th Annual UMBC Brain–Computer Interface Workshop and moderated its industry panel.'
+  },
+  {
+    date: '12/2026',
+    category: 'talk',
+    html: 'Presented our research on cuffless blood pressure monitoring at the 2026 ICTR Pilot Grant Awardees Showcase.'
+  },
+  {
     date: '11/2026',
     category: 'award',
     html: 'Congratulations to my Ph.D. student Rishav Gupta for winning <a href="https://www.sigmobile.org/mobicom/2026/awards.html"><span class="news-award">First Place at the ACM MobiCom 2026 Student Research Competition</span></a>!'
@@ -7,7 +52,7 @@ window.newsItems.unshift(
   {
     date: '11/2026',
     category: 'award',
-    html: 'Congratulations to Sanskriti Aripineni (UT Dallas) for earning <a href="https://www.sigmobile.org/mobicom/2026/awards.html"><span class="news-award">Third Place in the ACM MobiCom 2026 Demo Competition</span></a> for our work <a href="https://horae-story-demo.vercel.app/"><em class="news-title">Horae</em></a>, a behavior-aware scheduler grounded in mobile sensing!'
+    html: 'Congratulations to Sanskriti Aripineni (UT Dallas) for earning <a href="https://www.sigmobile.org/mobicom/2026/awards.html"><span class="news-award">Third Place in the ACM MobiCom 2026 Undergraduate Student Research Competition</span></a> for our work <a href="https://horae-story-demo.vercel.app/"><em class="news-title">Horae</em></a>, a behavior-aware scheduler grounded in mobile sensing!'
   },
   {
     date: '10/2026',
