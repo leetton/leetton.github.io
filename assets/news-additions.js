@@ -1,6 +1,11 @@
 window.newsItems.unshift(
   {
     date: '12/2026',
+    category: 'lab',
+    html: 'Invited to join the <a href="https://www.medschool.umaryland.edu/research-centers/center-for-research-on-aging/">University of Maryland Center for Research on Aging</a> as an affiliate.'
+  },
+  {
+    date: '12/2026',
     category: 'service',
     html: 'Invited to serve as an Associate Editor for ACM IMWUT/UbiComp. We welcome your submissions!'
   },
